@@ -5,17 +5,13 @@ pub fn read_file(file_path: &str) -> Result<String, Error> {
 }
 
 pub fn search<'a>(pattern: &str, text: &'a str) -> Vec<(usize, &'a str)> {
-    let mut result: Vec<(usize, &str)> = Vec::new();
+    let mut index = 0;
 
-    for line in text.lines().enumerate() {
-        if line
-            .1
-            .to_uppercase()
-            .contains(pattern.to_uppercase().as_str())
-        {
-            result.push(line);
-        }
-    }
-
-    result
+    text.lines()
+        .filter(|line| line.contains(pattern))
+        .map(|line| {
+            index += 1;
+            (index, line)
+        })
+        .collect()
 }
