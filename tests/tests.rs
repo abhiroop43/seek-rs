@@ -31,9 +31,9 @@ fn search_ignore_case() {
 #[test]
 fn search_non_english_pattern() {
     let result = search(
-        "ès",
+        "ÈS",
         "Dès Noël, où un zéphyr haï me vêt de glaçons würmiens, je dîne d’exquis rôtis de bœuf au kir, à l’aÿ d’âge mûr, & cætera !",
-        false,
+        true,
     );
 
     assert_eq!(result.len(), 1);
