@@ -14,6 +14,10 @@ struct Cli {
     /// The path of the text file to search inside
     #[arg(required = true)]
     files: Vec<String>,
+
+    /// Whether pattern case should be ignored
+    #[arg(short, long)]
+    ignore_case: bool,
 }
 
 fn main() -> ExitCode {
@@ -31,7 +35,7 @@ fn main() -> ExitCode {
 
         match file_read_result {
             Ok(content) => {
-                let results = search(&args.pattern, &content);
+                let results = search(&args.pattern, &content, args.ignore_case);
 
                 if results.is_empty() {
                     no_match = true;
