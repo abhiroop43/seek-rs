@@ -8,7 +8,11 @@ pub fn search<'a>(pattern: &str, text: &'a str) -> Vec<(usize, &'a str)> {
     let mut result: Vec<(usize, &str)> = Vec::new();
 
     for line in text.lines().enumerate() {
-        if line.1.contains(pattern) {
+        if line
+            .1
+            .to_uppercase()
+            .contains(pattern.to_uppercase().as_str())
+        {
             result.push(line);
         }
     }
